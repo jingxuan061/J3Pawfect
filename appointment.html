@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appointment | J3 PawFect</title>
+  <meta name="description" content="Send J3 PawFect a booking request for your cat or dog in five short steps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+  <!-- style.css = shared styles (header, footer, buttons). appointment.css = this page only. -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/appointment.css">
+  <script src="js/appointment.js" defer></script>
+</head>
+<body>
+
+  <!-- ============ HEADER (same as the Services page) ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="J3 PawFect home">J3 <span>PawFect</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a class="back-button" href="index.html" aria-label="Back to Home"><span class="back-button__arrow" aria-hidden="true">&larr;</span> Back to Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ PAGE INTRODUCTION ============ -->
+    <section class="services-intro" aria-labelledby="appointment-title">
+      <div class="container">
+        <h1 id="appointment-title">Appointment.</h1>
+        <p class="services-intro__subtitle">A few simple steps to book an appointment with us.</p>
+      </div>
+    </section>
+
+    <!-- ============ THE FORM: five sections in one normal vertical column ============ -->
+    <section class="appointment" aria-label="Appointment form">
+      <div class="container">
+        <form id="appointment-form" class="form-layout">
+
+          <!-- ---------- SECTION 01: OWNER DETAILS ---------- -->
+          <section class="form-section" aria-labelledby="section1-title">
+            <svg class="panel__shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <polygon points="0,0 93,0 100,14 100,100 0,100" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <p class="form-section__step">01</p>
+            <h2 id="section1-title">Owner Details</h2>
+            <p class="form-section__intro">Please provide your contact details so we can get back to you about your request.</p>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="title">Title</label>
+                <select id="title" name="title" required>
+                  <option value="">Select a title</option>
+                  <option value="Mr">Mr</option>
+                  <option value="Mrs">Mrs</option>
+                  <option value="Ms">Ms</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fullName">Name</label>
+                <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="phone">Contact Number</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="e.g. 012-345 6789">
+              </div>
+              <div class="field">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+              </div>
+            </div>
+          </section>
+
+          <!-- ---------- SECTION 02: APPOINTMENT DETAILS ---------- -->
+          <section class="form-section" aria-labelledby="section2-title">
+            <svg class="panel__shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <polygon points="0,0 93,0 100,14 100,100 0,100" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <p class="form-section__step">02</p>
+            <h2 id="section2-title">Appointment Details</h2>
+            <p class="form-section__intro">Choose the date and time you prefer.</p>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="date">Preferred Date</label>
+                <input type="date" id="date" name="date" required>
+              </div>
+              <div class="field">
+                <label for="time">Preferred Time</label>
+                <input type="time" id="time" name="time" required>
+              </div>
+              <!-- How We Meet -->
+               <fieldset class="field field--full">
+                <p class="form-section__intro">How will your pet be handed over? *</p>
+  
+                <div class="choice-row choice-row--meeting">
+                   <label class="choice">
+                    <input type="radio" name="meetMethod" value="pickup" required>
+                    <span>We pick up your pet</span>
+                  </label>
+    
+                  <label class="choice">
+                    <input type="radio" name="meetMethod" value="bring" required>
+                    <span>I will bring my pet to your store</span>
+                  </label>
+    
+                  <label class="choice">
+                    <input type="radio" name="meetMethod" value="other" required>
+                    <span>We meet at another location</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- This address field stays visible all the time -->
+               <div class="field field--full">
+                <label for="pickupAddress">
+                  Pickup/Meeting Address <span class="optional"></span>
+                </label>
+                <input
+                type="text"
+                id="pickupAddress"
+                name="pickupAddress"
+                placeholder="Enter the address for pet pickup/meeting location"
+                disabled>
+              </div>
+            </div>
+          </section>
+
+          <!-- ---------- SECTION 03: PET DETAILS ---------- -->
+          <section class="form-section" aria-labelledby="section3-title">
+            <svg class="panel__shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <polygon points="0,0 93,0 100,14 100,100 0,100" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <p class="form-section__step">03</p>
+            <h2 id="section3-title">Pet Details</h2>
+            <p class="form-section__intro">Tell us about your pet.</p>
+
+            <div class="field-grid">
+              <fieldset class="field">
+                <legend>Pet Type</legend>
+                <div class="choice-row">
+                  <label class="choice"><input type="radio" name="petType" value="cat" required><span>Cat</span></label>
+                  <label class="choice"><input type="radio" name="petType" value="dog" required><span>Dog</span></label>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="petName">Pet Name</label>
+                <input type="text" id="petName" name="petName" required>
+              </div>
+
+              <div class="field">
+                <label for="petAge">Pet Age</label>
+                <div class="age-row">
+                  <input type="number" id="petAge" name="petAge" min="1" step="1" inputmode="numeric" aria-label="Pet age (number)" required>
+                  <select id="ageUnit" name="ageUnit" aria-label="Age unit" required>
+                    <option value="years">Years</option>
+                    <option value="months">Months</option>
+                  </select>
+                </div>
+              </div>
+
+              <fieldset class="field">
+                <legend>Pet Sex</legend>
+                <div class="choice-row">
+                  <label class="choice"><input type="radio" name="petSex" value="Male" required><span>Male</span></label>
+                  <label class="choice"><input type="radio" name="petSex" value="Female" required><span>Female</span></label>
+                </div>
+              </fieldset>
+
+              <div class="field field--full">
+                <label for="petInfo">Additional Information <span class="optional">(optional)</span></label>
+                <textarea id="petInfo" name="petInfo" rows="3" placeholder="Allergies, behaviour, favourite toys, anything we should know."></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- ---------- SECTION 04: SERVICE SELECTION ---------- -->
+          <section class="form-section" aria-labelledby="section4-title">
+            <svg class="panel__shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <polygon points="0,0 93,0 100,14 100,100 0,100" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <p class="form-section__step">04</p>
+            <h2 id="section4-title">Service Selection</h2>
+            <p class="form-section__intro">Choose one main service and, if needed, one additional service. The estimated price will be calculated based on your pet type and selected services.</p>
+
+            <div class="field-grid">
+              <div class="field field--full">
+                <label for="mainService">Main Service</label>
+                <!-- The options are filled in by js/appointment.js from one price list -->
+                <select id="mainService" name="mainService" required></select>
+              </div>
+
+              <div class="field field--full">
+                <label for="extraService">Additional Service <span class="optional">(optional)</span></label>
+                <!-- Filled in by js/appointment.js. The first option, "No Additional Service", is the default. -->
+                <select id="extraService" name="extraService"></select>
+                <small class="hint">You can add only one extra service, and it must be different from your main service.</small>
+              </div>
+            </div>
+
+            <div class="estimate" aria-live="polite">
+              <h3 class="estimate__title">Estimated Total</h3>
+              <ul class="estimate__lines" id="estimateLines"></ul>
+              <p class="estimate__hint" id="estimateHint"></p>
+              <div class="estimate__total">
+                <span>Total (estimate)</span>
+                <strong id="estimateTotal">&mdash;</strong>
+              </div>
+              <p class="estimate__note">This is an estimate only. Prices are per visit, per night or per session, and may change when we confirm your request.</p>
+            </div>
+          </section>
+
+          <!-- ---------- SECTION 05: REVIEW & SUBMIT ---------- -->
+          <section class="form-section" aria-labelledby="section5-title">
+            <svg class="panel__shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <polygon points="0,0 93,0 100,14 100,100 0,100" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <p class="form-section__step">05</p>
+            <h2 id="section5-title">Review &amp; Submit</h2>
+            <p class="form-section__intro">Please review your details before submitting your booking request. Your summary will update automatically as you complete the form.</p>
+
+            <div class="summary">
+              <div class="summary__group">
+                <h3>Owner Information</h3>
+                <dl>
+                  <div><dt>Title</dt><dd id="sum-title"></dd></div>
+                  <div><dt>Full Name</dt><dd id="sum-name"></dd></div>
+                  <div><dt>Contact Number</dt><dd id="sum-phone"></dd></div>
+                  <div><dt>Email</dt><dd id="sum-email"></dd></div>
+                </dl>
+              </div>
+              <div class="summary__group">
+                <h3>Appointment Information</h3>
+                <dl>
+                  <div><dt>Preferred Date</dt><dd id="sum-date"></dd></div>
+                  <div><dt>Preferred Time</dt><dd id="sum-time"></dd></div>
+                  <div><dt>How We Meet</dt><dd id="sum-meet"></dd></div>
+                  <div id="sum-address-row" hidden>
+                    <dt>Address</dt>
+                    <dd id="sum-address"></dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="summary__group">
+                <h3>Pet Information</h3>
+                <dl>
+                  <div><dt>Pet Type</dt><dd id="sum-pet-type"></dd></div>
+                  <div><dt>Pet Name</dt><dd id="sum-pet-name"></dd></div>
+                  <div><dt>Age</dt><dd id="sum-pet-age"></dd></div>
+                  <div><dt>Sex</dt><dd id="sum-pet-sex"></dd></div>
+                </dl>
+              </div>
+              <div class="summary__group">
+                <h3>Service Information</h3>
+                <dl>
+                  <div><dt>Main Service</dt><dd id="sum-main"></dd></div>
+                  <div><dt>Additional Service</dt><dd id="sum-extra"></dd></div>
+                  <div class="summary__total"><dt>Estimated Total</dt><dd id="sum-total"></dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="field field--full message-field">
+              <label for="message">Additional Message <span class="optional">(optional)</span></label>
+              <textarea id="message" name="message" rows="3" placeholder="Anything else you would like us to know?"></textarea>
+            </div>
+
+            <p class="form-error" id="formError" role="alert" hidden>Please complete the highlighted fields before submitting.</p>
+
+            <button type="submit" class="button button--cta" id="submitButton">Submit Appointment <span aria-hidden="true">&rarr;</span></button>
+
+            <div class="success" id="successMessage" tabindex="-1" role="status" hidden>
+              <h3>Thank you, <span id="successName"></span>.</h3>
+              <p>Your booking request has been submitted successfully on this website.<strong>booking request, not a confirmed appointment</strong>. We would contact you to confirm availability.</p>
+              <!-- <p class="success__note">Your booking request has been submitted successfully on this website.</p>-->
+            </div>
+          </section>
+
+        </form>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ============ FOOTER (same as the other pages) ============ -->
+  <footer class="footer" id="contact">
+
+    <div class="container footer__inner">
+
+
+      <!-- CONTACT INTRODUCTION -->
+
+      <div>
+
+        <h2 class="footer__title">
+          Let’s Make Their Day Better.
+        </h2>
+
+        <p class="footer__note">
+          Ready to find the right care for your furry friend? Get in touch with us to learn more about our services or send an appointment request.
+        </p>
+
+      </div>
+
+
+      <!-- LOCATION -->
+
+      <address class="footer__col">
+
+        <h3>Find Us</h3>
+
+        <p>
+          Kem Perdana Sungai Besi, <br>
+          57000 Kuala Lumpur, <br>
+          Wilayah Persekutuan Kuala Lumpur, <br>
+          Malaysia. 
+        </p>
+
+      </address>
+
+
+      <div class="footer__col">
+
+        <h3>Say Hello</h3>
+
+        <ul>
+
+          <li>
+            <a href="mailto:hello@j3pawfect.example">
+              hello@j3pawfect.example
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+
+      <div class="footer__col">
+
+        <h3>Follow Our Journey</h3>
+
+        <ul>
+
+          <li>
+            <a href="https://www.instagram.com/jocelyn.n_0511?cnvx=MXB2cjNjYWoxeTd0aQ==">
+              Jocelyn - Instagram
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.instagram.com/xinying350?avpt=MWxicDh6ZHEyZDNvaA==">
+              Joanne - Instagram
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.instagram.com/hjx061225?dmpr=MXFoM2IxMnQzMTl4dg==">
+              Jing - Instagram
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+
+    </div>
+
+
+    <p class="footer__legal container">
+      &copy; 2026 J3 PawFect. Prototype for coursework.
+    </p>
+
+  </footer>
+
+</body>
+</html>

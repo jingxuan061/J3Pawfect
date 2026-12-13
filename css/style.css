@@ -1,0 +1,403 @@
+/* =========================================================
+   Tessera Digital - homepage prototype (v3: editorial minimal)
+   1. Colour + layout variables  2. Base  3. Hero  4. Introduction
+   5. Navigation cards (static fallback first, then .is-animated)  6. Footer
+   ========================================================= */
+
+/* ---------- 1. Variables: edit these to re-theme the site ---------- */
+:root {
+  /* Palette */
+  --cream: #F2EBDD;
+  --sand: #E5D8C5;
+  --taupe: #C5AE91;
+  --mocha: #756451;
+  --brown: #352F29;
+  --white: #FFFFFF;
+
+  /* Roles (change the role, not every rule) */
+  --bg: var(--cream);
+  --text: var(--brown);
+  --text-muted: var(--mocha);
+  --panel-fill: rgba(229, 216, 197, .72);   /* semi-transparent beige */
+  --panel-border: var(--mocha);
+  --panel-border-width: 2px;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --container: 1120px;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font-body); line-height: 1.7; color: var(--text); background: var(--bg); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.08; letter-spacing: -.02em; margin: 0 0 .6em; }
+p { margin: 0 0 1em; }
+a { color: inherit; }
+.container { width: min(var(--container), 100% - 4rem); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--mocha); outline-offset: 3px; }
+
+/* Square buttons */
+.button {
+  display: inline-block; align-self: flex-start;
+  padding: .85em 1.7em;
+  font-weight: 500; font-size: .95rem; text-decoration: none;
+  color: var(--cream); background: var(--brown);
+  border: 2px solid var(--brown);
+  transition: background-color .2s, color .2s;
+}
+.button:hover { background: transparent; color: var(--brown); }
+
+/* ---------- 3. Hero ---------- */
+.hero { padding: 2.5rem 0 6rem; }
+.hero__inner {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  grid-template-areas: "brand brand" "text media";
+  column-gap: 4rem; row-gap: 3rem;
+  align-items: center;
+  min-height: min(760px, 88vh);
+}
+.side-header__inner {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  grid-template-areas: "brand brand" "text media";
+  column-gap: 4rem; row-gap: 3rem;
+  align-items: center;
+  min-height: min(760px, 88vh);
+}
+/* Text-only logo */
+.brand { grid-area: brand; align-self: start; justify-self: start; text-decoration: none;
+  font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; letter-spacing: -.01em; }
+.brand span { font-weight: 400; color: var(--mocha); }
+
+.hero__text { grid-area: text; }
+.hero h1 { font-size: clamp(3rem, 6.4vw, 5.8rem); letter-spacing: -.035em; margin-bottom: .4em; }
+.hero__lead { max-width: 32rem; color: var(--text-muted); font-size: 1.15rem; margin-bottom: 2.2rem; }
+
+/* Optional animal image slot: complete-looking even when empty */
+.hero__media {
+  grid-area: media; position: relative; margin: 0;
+  min-height: 460px; background: var(--sand);
+  display: grid; place-items: center;
+}
+.hero__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.media-note { padding: 1rem; text-align: center; font-size: .85rem; color: var(--text-muted); border: 1px dashed var(--taupe); }
+.hero__media:has(img) .media-note, .companion:has(img) .media-note { display: none; }
+
+/* ---------- 4. Introduction (editorial) ---------- */
+.intro { background: var(--sand); padding: 7rem 0; }
+.intro__inner { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 2rem; row-gap: 3.5rem; }
+.intro h2 { grid-column: 1 / 11; margin: 0; font-size: clamp(2.6rem, 5.2vw, 4.6rem); letter-spacing: -.035em; }
+.intro__body {
+  grid-column: 5 / 13; columns: 2; column-gap: 3rem;
+  padding-top: 1.5rem; border-top: 2px solid var(--brown);
+  color: var(--brown);
+}
+.intro__body p { break-inside: avoid-column; }
+
+/* ---------- 5. Navigation cards ----------
+   Default (no JS / reduced motion / narrow screens): readable static grid.
+   script.js adds .is-animated to switch on the sticky stage and the sideways scroll movement. */
+
+.scroll-panels { background: var(--bg); padding: 6rem 0; }
+.stage { width: min(var(--container), 100% - 4rem); margin-inline: auto; }
+.stage__title { font-size: 1.7rem; margin-bottom: 2.5rem; }
+.stage__dots { display: none; }
+
+/* Shared panel look (identical shape and size for all three) */
+.panel { position: relative; padding: 2.5rem 2.25rem; display: flex; filter: drop-shadow(0 12px 18px rgba(53, 47, 41, .16)); }
+.panel__shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.panel__shape polygon { fill: var(--panel-fill); stroke: var(--panel-border); stroke-width: var(--panel-border-width); stroke-linejoin: miter; }
+.panel__content { position: relative; display: flex; flex-direction: column; justify-content: center; }
+.panel h3 { font-size: 2rem; }
+.panel p { color: var(--brown); margin-bottom: 1.6rem; }
+
+/* Static fallback layout */
+.track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+@media (max-width: 1000px) { .track { grid-template-columns: 1fr; } }
+
+/* --- Animated mode (class added by script.js) ---
+   The stage is sticky, so it stays on screen while the tall section scrolls past.
+   All three cards sit at the same spot; script.js moves each one with translate() and scale(). */
+.is-animated.scroll-panels { padding: 0; }   /* script.js sets the tall height */
+
+.is-animated .stage {
+  --card-w: clamp(280px, 26vw, 380px);   /* every card has exactly this width ... */
+  --card-h: min(380px, 54vh);            /* ... and this height */
+  --frame-w: calc(var(--card-w) * .7);   /* animal frames are smaller than the cards */
+  --frame-h: calc(var(--card-h) * .78);
+  position: sticky; top: 0; width: 100%; height: 100vh;
+  overflow: hidden;                      /* cards that slide off-screen are clipped */
+}
+.is-animated .stage__title { position: absolute; top: 5vh; left: 6vw; margin: 0; z-index: 20; }
+.is-animated .track { display: block; position: absolute; inset: 0; }
+
+.is-animated .panel {
+  position: absolute; top: 50%; left: 50%;
+  width: var(--card-w); height: var(--card-h);
+  margin: calc(var(--card-h) / -2) 0 0 calc(var(--card-w) / -2);   /* centre the card on its start point */
+  padding: 2rem;
+  will-change: transform, opacity;
+  pointer-events: none;                  /* only the focused card is clickable */
+  transition: filter .25s;
+}
+.is-animated .panel.is-front { pointer-events: auto; filter: drop-shadow(0 26px 30px rgba(53, 47, 41, .26)); }
+.is-animated .panel h3 { font-size: clamp(1.8rem, 2.6vw, 2.3rem); }
+.is-animated .panel p { font-size: .95rem; line-height: 1.6; margin-bottom: 1.4rem; }
+
+/* --- Animal frames (only shown in animated mode; script.js moves them with their card) --- */
+.companion { display: none; margin: 0; }
+.is-animated .companion {
+  display: grid; place-items: center;
+  position: absolute; top: 50%; left: 50%;
+  width: var(--frame-w); height: var(--frame-h);
+  margin: calc(var(--frame-h) / -2) 0 0 calc(var(--frame-w) / -2);
+  opacity: 0;                              /* script.js fades it in at the right stage */
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.companion .panel__shape polygon { fill: rgba(229, 216, 197, .25); stroke: var(--taupe); stroke-width: 1.5px; }
+.companion .media-note { position: relative; font-size: .8rem; background: transparent; }
+.companion img {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  max-width: 90%; max-height: 100%; width: auto; height: auto; object-fit: contain;   /* transparent PNG/WebP sits on the frame's lower edge */
+}
+
+.is-animated .stage__dots {
+  display: flex; flex-direction: row; gap: .9rem;
+  position: absolute; bottom: 3.5vh; left: 50%; transform: translateX(-50%); z-index: 20;   /* bottom centre, clear of the cards */
+}
+.stage__dots button {
+  width: 16px; height: 16px; padding: 0; cursor: pointer;
+  border: 2px solid var(--brown); border-radius: 0; background: transparent;
+  transition: background-color .2s;
+}
+.stage__dots button[aria-current="true"] { background: var(--brown); }
+
+/* ---------- 6. Footer ---------- */
+.footer { background: var(--brown); color: var(--cream); padding: 5.5rem 0 2.5rem; }
+.footer__inner { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; align-items: start; }
+.footer__title { font-size: clamp(2.4rem, 4vw, 3.6rem); }
+.footer__note { color: var(--taupe); font-size: .9rem; max-width: 18rem; }
+.footer h3 { font-family: var(--font-body); font-size: .95rem; font-weight: 700; color: var(--taupe); letter-spacing: 0; margin-bottom: .75rem; }
+.footer address { font-style: normal; }
+.footer ul { list-style: none; margin: 0; padding: 0; }
+.footer li { margin-bottom: .4rem; }
+.footer a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.footer a:hover { color: var(--white); }
+.footer :focus-visible { outline-color: var(--cream); }
+.footer__legal { margin: 3.5rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--mocha); font-size: .85rem; color: var(--taupe); }
+
+/* ---------- Tablet landscape ---------- */
+@media (max-width: 1100px) {
+  .hero__inner { column-gap: 2.5rem; }
+  .intro__body { grid-column: 4 / 13; }
+  .footer__inner { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Mobile placeholder (build later) ---------- */
+@media (max-width: 800px) {
+  .hero__inner { grid-template-columns: 1fr; grid-template-areas: "brand" "text" "media"; }
+  .hero__media { min-height: 320px; }
+  .intro h2, .intro__body { grid-column: 1 / 13; }
+  .intro__body { columns: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button, .stage__dots button, .panel { transition: none; }
+}
+
+/* =========================================================
+   7. SERVICES PAGE (added for services.html)
+   Everything above is untouched. These rules only affect services.html.
+   ========================================================= */
+
+/* ---------- 7a. Site header (brand + page menu) ---------- */
+.site-header { padding: 2.5rem 0 0; }
+.site-header__inner { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem 2rem; }
+.site-header .brand { grid-area: auto; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+.site-nav a { text-decoration: none; font-weight: 500; font-size: .95rem; padding-bottom: .25rem; border-bottom: 2px solid transparent; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { border-bottom-color: var(--brown); }
+
+/* ---------- 7b. Introduction ---------- */
+.services-intro { padding: 5rem 0 3rem; }
+.services-intro h1 { font-size: clamp(3rem, 6.4vw, 5.8rem); letter-spacing: -.035em; margin-bottom: .3em; }
+.services-intro__subtitle { font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.9rem); color: var(--mocha); margin-bottom: 1.5rem; }
+.services-intro p:last-child { max-width: 38rem; margin-bottom: 0; }
+
+/* ---------- 7c. Flip-card grid: 3 columns desktop, 2 tablet, 1 mobile ---------- */
+.services-menu { padding: 2rem 0 7rem; }
+.flip-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+.flip-card { perspective: 1200px; height: 430px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.flip-card__inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.4, .2, .2, 1);
+}
+.flip-card.is-flipped .flip-card__inner { transform: rotateY(180deg); }
+
+/* Both faces sit in the same place; backface-visibility hides whichever side is turned away */
+.flip-card__face {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 2rem 1.9rem;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  filter: drop-shadow(0 12px 18px rgba(53, 47, 41, .16));
+}
+.flip-card__back { transform: rotateY(180deg); }
+.flip-card__face > *:not(.panel__shape) { position: relative; }   /* keep text above the shape */
+
+/* Front: clean and minimal */
+.flip-card__number { font-family: var(--font-display); font-size: 1rem; color: var(--mocha); letter-spacing: .05em; margin: 0; }
+.flip-card__front h3 { margin: auto 0 1.2rem; font-size: clamp(1.9rem, 2.8vw, 2.4rem); }
+
+/* Small text buttons that tell people the card can flip (and work with the keyboard) */
+.flip-card__hint {
+  align-self: flex-start; padding: 0 0 .2rem; cursor: pointer;
+  font: inherit; font-size: .9rem; font-weight: 500; color: var(--mocha);
+  background: none; border: 0; border-bottom: 1px solid var(--taupe);
+  transition: color .2s, border-color .2s;
+}
+.flip-card:hover .flip-card__hint, .flip-card__hint:hover { color: var(--brown); border-bottom-color: var(--brown); }
+
+/* Back: a more opaque fill so the text is easy to read */
+.flip-card__back .panel__shape polygon { fill: rgba(255, 255, 255, .72); }
+.flip-card__back h3 { font-size: 1.55rem; margin-bottom: .5rem; }
+.flip-card__desc { font-size: .92rem; line-height: 1.55; margin-bottom: .9rem; }
+.flip-card__label { font-family: var(--font-body); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mocha); margin: 0 0 .35rem; }
+.flip-card__list { margin: 0 0 .9rem; padding-left: 1.1rem; font-size: .9rem; line-height: 1.5; }
+.flip-card__meta { display: flex; justify-content: space-between; gap: 1rem; margin: auto 0 .8rem; padding-top: .8rem; border-top: 1px solid var(--taupe); font-size: .88rem; }
+.flip-card__meta dt { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mocha); }
+.flip-card__meta dd { margin: 0; font-weight: 500; }
+.flip-card__back .flip-card__hint { margin-top: 0; }
+
+/* ---------- 7d. Appointment call to action (redesigned) ---------- */
+.services-cta { padding: 0 0 7rem; }
+
+/* Same clipped-corner panel language as the homepage cards, just larger */
+.cta-panel { position: relative; padding: clamp(2.5rem, 6vw, 5.5rem); filter: drop-shadow(0 18px 26px rgba(53, 47, 41, .18)); }
+.cta-panel__content {
+  position: relative;
+  display: grid; grid-template-columns: 7fr 5fr;
+  column-gap: 4rem; row-gap: 2rem; align-items: end;
+}
+
+/* Four small tiles in the palette colours */
+.cta-panel__tiles { grid-column: 1 / -1; display: flex; gap: .5rem; }
+.cta-panel__tiles span { width: 14px; height: 14px; border: 1px solid var(--mocha); }
+.cta-panel__tiles span:nth-child(1) { background: var(--cream); }
+.cta-panel__tiles span:nth-child(2) { background: var(--taupe); }
+.cta-panel__tiles span:nth-child(3) { background: var(--mocha); }
+.cta-panel__tiles span:nth-child(4) { background: var(--brown); border-color: var(--brown); }
+
+.cta-panel h2 { margin: 0; font-size: clamp(2.8rem, 5.6vw, 5rem); letter-spacing: -.035em; }
+.cta-panel__text { border-top: 2px solid var(--brown); padding-top: 1.5rem; }
+.cta-panel__text p { margin-bottom: 1.8rem; max-width: 24rem; }
+
+/* Larger button; the arrow slides a little on hover or keyboard focus */
+.button--cta { display: inline-flex; align-items: center; gap: .9em; padding: 1.05em 1.9em; font-size: 1rem; }
+.button--cta span { display: inline-block; transition: transform .25s; }
+.button--cta:hover span, .button--cta:focus-visible span { transform: translateX(6px); }
+
+/* ---------- 7e. Services page: tablet and mobile ---------- */
+@media (max-width: 1000px) {
+  .flip-grid { grid-template-columns: repeat(2, 1fr); }
+  .flip-card { height: 450px; }
+}
+@media (max-width: 800px) {
+  .services-intro { padding-top: 3.5rem; }
+  .services-cta { padding-bottom: 5rem; }
+  .cta-panel__content { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .flip-grid { grid-template-columns: 1fr; }
+  .flip-card { height: 440px; }
+  .site-header__inner { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-card__inner, .button--cta span { transition: none; }
+}
+
+/* Cat card: transparent, no outline, still moves with the scroll */
+/* Cat and dog cards: transparent, no outline, still move with the scroll */
+.companion[data-companion="cat"],
+.companion[data-companion="dog"] {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  position: relative;          /* keeps the image anchored to its card */
+}
+
+/* make the card shape invisible but keep it in the layout */
+.companion[data-companion="cat"] .panel__shape polygon,
+.companion[data-companion="dog"] .panel__shape polygon {
+  fill: transparent;
+  stroke: none;
+}
+
+/* bigger animal, locked inside its card */
+/* Dog: a bit bigger (was 1.7) */
+.companion[data-companion="dog"] img {
+  transform: translateX(-25%) translateY(-60%) scale(2.4);
+  transform-origin: center;
+}
+
+/* Cat: a bit bigger (was 1.4), delete if you don't need it */
+.companion[data-companion="cat"] img {
+  transform: translateX(-40%) translateY(-26%)scale(1.4);
+  transform-origin: center;
+}
+
+/* ===== Service card pictures (add to the bottom of css/style.css) ===== */
+.flip-card__front .flip-card__image {
+  flex: 1;                 /* fills the empty space between "01" and the title */
+  min-height: 0;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+.flip-card__front .flip-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* crops neatly, never stretches */
+  display: block;
+}
+/* ===== "Back to Home" pill button (add to the bottom of css/style.css) ===== */
+.site-nav .back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;       /* bigger clickable area */
+  background: #2f2a24;           /* dark brown, matches your heading colour */
+  color: #f3eadb;                /* cream text */
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;          /* pill shape */
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.site-nav .back-button:hover,
+.site-nav .back-button:focus-visible {
+  background: #4a4137;
+  transform: translateY(-1px);
+}
+.site-nav .back-button__arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.site-nav .back-button:hover .back-button__arrow {
+  transform: translateX(-4px);   /* arrow slides left = "go back" */
+}

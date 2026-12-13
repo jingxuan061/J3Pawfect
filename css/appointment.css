@@ -1,0 +1,140 @@
+/* =========================================================
+   Appointment page only. Loaded AFTER style.css, which already provides
+   the colours, fonts, header, footer, buttons and the clipped-corner shape.
+   1. Section layout   2. Section text   3. Form fields   4. Choice buttons
+   5. Estimate     6. Summary      7. Messages     8. Responsive
+   ========================================================= */
+
+/* Solid sand fill for each section panel (same clipped-corner shape as the Services cards) */
+:root { --section-fill: #EADFCE; }
+
+/* ---------- 1. Form sections in normal document flow ----------
+   The five sections are ordinary blocks in one column. Nothing overlaps, scales or sticks:
+   the gap between them is simple flexbox spacing. */
+.appointment { padding: 1rem 0 6rem; }
+.form-layout {
+  display: flex; flex-direction: column; gap: 2.5rem;
+  width: min(50rem, 100%); margin-inline: auto;
+}
+
+.form-section {
+  position: relative;
+  padding: 3rem clamp(1.5rem, 4vw, 2.75rem);
+  filter: drop-shadow(0 8px 18px rgba(53, 47, 41, .10));   /* one soft, fixed shadow */
+}
+.form-section .panel__shape polygon { fill: var(--section-fill); }
+.form-section > *:not(.panel__shape) { position: relative; }   /* keep content above the background shape */
+
+/* A restrained pale detail in the bottom padding of every section: three small tiles
+   (the same tile motif as the homepage). Purely decorative, never covers a field. */
+.form-section::after {
+  content: ""; position: absolute; right: 1.75rem; bottom: 1.1rem;
+  width: .8rem; height: .8rem; pointer-events: none;
+  background: var(--taupe); opacity: .55;
+  box-shadow: -1.35rem 0 0 var(--cream), -2.7rem 0 0 var(--white);
+}
+
+/* The hidden attribute must win over the display rules below */
+.form-section [hidden], .summary [hidden] { display: none !important; }
+
+/* ---------- 2. Section text ---------- */
+.form-section__step { margin: 0 0 .7rem; font-family: var(--font-display); font-size: .95rem; letter-spacing: .04em; color: var(--mocha); }
+.form-section h2 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); letter-spacing: -.03em; margin-bottom: .4em; }
+.form-section__intro { max-width: 36rem; margin-bottom: 0; color: var(--mocha); }
+
+/* ---------- 3. Form fields ---------- */
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem; margin-top: 1.75rem; }
+.field { min-width: 0; margin: 0; padding: 0; border: 0; }
+.field--full { grid-column: 1 / -1; }
+
+.field label, .field legend { display: block; padding: 0; margin-bottom: .45rem; font-size: .9rem; font-weight: 500; }
+.field-grid__subhead { grid-column: 1 / -1; margin: .75rem 0 -.25rem; padding-top: 1.25rem; border-top: 1px solid var(--taupe); font-family: var(--font-body); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mocha); }
+.optional { font-weight: 400; color: var(--mocha); }
+.hint { display: block; margin-top: .45rem; font-size: .85rem; color: var(--mocha); }
+
+.field input[type="text"], .field input[type="tel"], .field input[type="email"],
+.field input[type="date"], .field input[type="time"], .field input[type="number"],
+.field select, .field textarea {
+  display: block; width: 100%; min-width: 0;
+  min-height: 3rem; padding: .8em .95em;
+  font: inherit; font-size: 1rem; color: var(--brown);
+  background: var(--white);
+  border: 1px solid var(--taupe); border-radius: 0;
+}
+.field textarea { resize: vertical; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--mocha); }
+
+/* After a failed submit, mark the fields that still need attention */
+.was-submitted input:invalid, .was-submitted select:invalid, .was-submitted textarea:invalid {
+  border: 2px solid var(--brown);
+  background: #FBF7F0;
+}
+
+.age-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+
+/* ---------- 4. Radio buttons drawn as square choice buttons ---------- */
+.choice-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+.choice { position: relative; display: block; cursor: pointer; }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choice span {
+  display: block; min-width: 5.5rem; padding: .75em 1.5em;
+  text-align: center; font-weight: 500;
+  background: var(--white); border: 1px solid var(--taupe);
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.choice:hover span { border-color: var(--mocha); }
+.choice input:checked + span { background: var(--brown); color: var(--cream); border-color: var(--brown); }
+.choice input:focus-visible + span { outline: 3px solid var(--mocha); outline-offset: 3px; }
+
+/* ---------- 5. Estimated total ---------- */
+.estimate { margin-top: 2rem; padding: 1.5rem; background: rgba(255, 255, 255, .55); border: 1px solid var(--taupe); }
+.estimate__title { margin: 0 0 .8rem; font-family: var(--font-body); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mocha); }
+.estimate__lines { list-style: none; margin: 0; padding: 0; }
+.estimate__lines li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; font-size: .95rem; }
+.estimate__hint { margin: .5rem 0 0; font-size: .9rem; color: var(--mocha); }
+.estimate__hint:empty { display: none; }
+.estimate__total { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--brown); }
+.estimate__total strong { font-family: var(--font-display); font-weight: 600; font-size: 2rem; letter-spacing: -.02em; }
+.estimate__note { margin: .9rem 0 0; font-size: .85rem; color: var(--mocha); }
+
+/* ---------- 6. Booking summary ---------- */
+.summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2.5rem; margin-top: 2rem; }
+.summary__group h3 { margin: 0 0 .5rem; padding-bottom: .45rem; border-bottom: 1px solid var(--taupe); font-family: var(--font-body); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mocha); }
+.summary dl { margin: 0; }
+.summary dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; font-size: .92rem; }
+.summary dt { color: var(--mocha); }
+.summary dd { margin: 0; text-align: right; font-weight: 500; overflow-wrap: anywhere; }
+.summary dd.is-empty { font-weight: 400; color: var(--taupe); }
+.summary__total { margin-top: .4rem; padding-top: .6rem !important; border-top: 2px solid var(--brown); }
+.summary__total dd { font-family: var(--font-display); font-size: 1.3rem; }
+
+.message-field { margin-top: 2rem; }
+.message-field textarea { display: block; width: 100%; padding: .8em .95em; font: inherit; color: var(--brown); background: var(--white); border: 1px solid var(--taupe); border-radius: 0; resize: vertical; }
+
+/* ---------- 7. Submit button and messages ---------- */
+button.button { font: inherit; font-weight: 500; cursor: pointer; }
+#submitButton { margin-top: 1.75rem; }
+.form-error { margin: 1.25rem 0 0; font-weight: 500; }
+.success { margin-top: 1.75rem; padding: 1.5rem 1.75rem; background: var(--white); border: 1px solid var(--taupe); border-left: 6px solid var(--mocha); }
+.success h3 { font-size: 1.6rem; margin-bottom: .5rem; }
+.success p { margin-bottom: .6rem; }
+.success__note { margin-bottom: 0; font-size: .9rem; color: var(--mocha); }
+
+/* ---------- 8. Tablet and mobile ----------
+   Fields drop to ONE column and the sections get a little less padding. */
+@media (max-width: 800px) {
+  .form-layout { gap: 1.75rem; }
+  .form-section { padding: 2rem 1.25rem 2.75rem; }
+  .form-section::after { right: 1.25rem; bottom: .9rem; }
+  .field-grid, .summary { grid-template-columns: 1fr; }
+  #submitButton { width: 100%; justify-content: center; }
+  .estimate__total strong { font-size: 1.7rem; }
+}
+@media (max-width: 480px) {
+  .choice-row { gap: .5rem; }
+  .choice span { min-width: 4.75rem; padding: .8em 1.2em; }
+  .estimate { padding: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choice span { transition: none; }
+}

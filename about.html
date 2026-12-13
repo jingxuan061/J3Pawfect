@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | J3 PawFect</title>
+  <meta name="description" content="Meet the J3 PawFect team and learn how we care for cats and dogs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+  <!-- style.css = shared styles (header, footer, buttons). about.css = this page only. -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+
+  <!-- ============ HEADER (same logo and menu style as the other pages) ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="J3 PawFect home">J3 <span>PawFect</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a class="back-button" href="index.html" aria-label="Back to Home"><span class="back-button__arrow" aria-hidden="true">&larr;</span> Back to Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ SECTION 01: OUR STORY ============ -->
+    <section class="about-story" aria-labelledby="story-title">
+      <div class="container">
+        <div class="about-story__grid">
+          <div class="about-story__heading">
+            <h1 id="story-title">Our Story.</h1>
+            <p class="about-story__subtitle">Care that makes every little moment matter.</p>
+          </div>
+          <div class="about-story__body">
+            <p>J3 PawFect is a pet care service provider dedicated to making everyday pet care easier for owners and more comfortable for their beloved companions.</p>
+            <p>We bring different pet care services together in one place, including pet sitting, washing and grooming, boarding, pet hotel stays, room cleaning and training. Our services are mainly designed for cats and dogs.</p>
+            <p>We believe every pet deserves patience, attention and a safe environment. Our goal is to give pet owners greater peace of mind by making pet care simple, accessible and convenient.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 02: MEET OUR TEAM ============ -->
+    <!-- Three profile rows. Member 2 has the extra class "team-profile--reverse", which swaps the photo to the right.
+         Roles and responsibilities are SUGGESTED placeholders: edit them to match what each member really did.
+         The two developers share work, so keep their descriptions flexible. -->
+    <section class="team" aria-labelledby="team-title">
+      <div class="container">
+        <h2 id="team-title" class="team__title">Meet our team.</h2>
+        <p class="team__hint">Group 1</p>
+
+        <div class="team-list">
+
+        <!-- Member 1 (photo LEFT, information RIGHT). Replace the name, role, introduction and list. Photo: images/team/member-1.jpg -->
+        <article class="team-profile">
+          <div class="team-profile__photo">
+            <span class="team-profile__placeholder" aria-hidden="true">1<small>Photo placeholder</small></span>
+            <img src="images/team/member-1.jpg" alt="Portrait of Member 1" onerror="this.remove()">
+          </div>
+          <div class="team-profile__info">
+            <h3>HENG JING XUAN 2250372</h3>
+            <p class="team-profile__role">Project Documentation Coordinator</p>
+            <p class="team-profile__label">Main responsibilities</p>
+            <ul>
+                <li>Progress Report</li>
+                <li>Project documentation</li>
+                <li>Progress tracking</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Member 2 (information LEFT, photo RIGHT). Replace the name, role, introduction and list. Photo: images/team/member-2.jpg -->
+        <article class="team-profile team-profile--reverse">
+          <div class="team-profile__photo">
+            <span class="team-profile__placeholder" aria-hidden="true">2<small>Photo placeholder</small></span>
+            <img src="images/team/member-2.jpg" alt="Portrait of Member 2" onerror="this.remove()">
+          </div>
+          <div class="team-profile__info">
+            <h3>JOCELYN NEW ZI YUE 2250379</h3>
+            <p class="team-profile__role">Front-End Developer</p>
+            <p class="team-profile__label">Main responsibilities</p>
+            <ul>
+                <li>Website structure and styling</li>
+                <li>HTML and CSS development</li>
+                <li>Responsive design implementation</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Member 3 (photo LEFT, information RIGHT). Replace the name, role, introduction and list. Photo: images/team/member-3.jpg -->
+        <article class="team-profile">
+          <div class="team-profile__photo">
+            <span class="team-profile__placeholder" aria-hidden="true">3<small>Photo placeholder</small></span>
+            <img src="images/team/member-3.jpg" alt="Portrait of Member 3" onerror="this.remove()">
+          </div>
+          <div class="team-profile__info">
+            <h3>JOANNE LING XING YING 2250378</h3>
+            <p class="team-profile__role">Front-End Developer</p>
+            <p class="team-profile__label">Main responsibilities</p>
+            <ul>
+                <li>JavaScript interactions</li>
+                <li>Form functionality and integration</li>
+                <li>Picture and art providing</li>
+            </ul>
+          </div>
+        </article>
+
+        </div>
+      </div>
+    </section>
+
+   
+    <!-- ============ SECTION 04: VISIT US ============ -->
+    <!-- Every detail below is a placeholder. Replace each [bracketed] item with your confirmed company information. -->
+    <section class="about-visit" aria-labelledby="visit-title">
+      <div class="container">
+        <div class="visit-grid">
+          <h2 id="visit-title">Visit us.</h2>
+          <p>We welcome pet owners who would like to learn more about our services.</p>
+          <address class="visit-col">
+            <h3>Address</h3>
+            <p>
+              Kem Perdana Sungai Besi, <br>
+              57000 Kuala Lumpur, <br>
+              Wilayah Persekutuan Kuala Lumpur, <br>
+              Malaysia. 
+            </p>
+          </address>
+          <div class="visit-col">
+            <h3>Business hours</h3>
+            <p>SUNDAY TO SATURDAY: 9:00 AM - 9:00 PM</p>
+          </div>
+          <div class="visit-col">
+            <h3>Contact</h3>
+            <ul>
+              <li>
+                <a href="mailto:hello@j3pawfect.example">
+                  hello@j3pawfect.example
+                </a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/jocelyn.n_0511?cnvx=MXB2cjNjYWoxeTd0aQ==">
+                  Jocelyn - Instagram
+                </a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/xinying350?avpt=MWxicDh6ZHEyZDNvaA==">
+                  Joanne - Instagram
+                </a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/hjx061225?dmpr=MXFoM2IxMnQzMTl4dg==">
+                  Jing - Instagram
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
